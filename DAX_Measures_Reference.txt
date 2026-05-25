@@ -1,0 +1,83 @@
+================================================================================
+STEAM GAMES 2026 - DAX MEASURES REFERENCE
+================================================================================
+
+VOLUME METRICS
+--------------------------------------------------------------------------------
+Total Games:                          1,495
+Free Games:                           249 (16.7%)
+Paid Games:                           1,246 (83.3%)
+
+PRICING METRICS
+--------------------------------------------------------------------------------
+Average Price (Paid Games):           $14.45
+Min Price:                            $0.00
+Max Price:                            $149.99
+Median Price:                         $9.99
+
+REVIEW METRICS
+--------------------------------------------------------------------------------
+Total Positive Reviews:               36,209,175
+Total Negative Reviews:               5,479,076
+Total Reviews:                        41,688,251
+Sentiment Ratio (Positive %):         86.86%
+Average Reviews per Game:             27,885
+
+QUALITY METRICS
+--------------------------------------------------------------------------------
+Average Metacritic Score:             76.9/100
+Games with Metacritic Score:          540
+Metacritic Range:                     24-96
+
+ENGAGEMENT METRICS
+--------------------------------------------------------------------------------
+Average Playtime (Forever):           21.7 hours
+Average Playtime (2 Weeks):           79 minutes
+Max Playtime:                         972.5 hours
+
+OWNERSHIP METRICS
+--------------------------------------------------------------------------------
+Total Estimated Owners:               2,466,000,000
+Average Owners per Game:              1,649,498
+
+CONTENT METRICS
+--------------------------------------------------------------------------------
+Average DLC per Game:                 3.38
+Average Achievements per Game:        44.1
+Total DLC Content:                    5,055
+Total Achievements:                   65,962
+
+TOP GENRES (by game count)
+--------------------------------------------------------------------------------
+ 1. Indie                           803 games ( 53.7%)
+ 2. Action                          787 games ( 52.6%)
+ 3. Adventure                       593 games ( 39.7%)
+ 4. RPG                             384 games ( 25.7%)
+ 5. Strategy                        363 games ( 24.3%)
+ 6. Simulation                      319 games ( 21.3%)
+ 7. Casual                          294 games ( 19.7%)
+ 8. Free To Play                    241 games ( 16.1%)
+ 9. Massively Multiplayer           116 games (  7.8%)
+10. Early Access                     87 games (  5.8%)
+11. Sports                           70 games (  4.7%)
+12. Racing                           60 games (  4.0%)
+13. Utilities                        13 games (  0.9%)
+14. Video Production                  7 games (  0.5%)
+15. Animation & Modeling              7 games (  0.5%)
+
+================================================================================
+DAX FORMULA EXAMPLES FOR POWER BI
+================================================================================
+
+Total Reviews = SUMX(Games, Games[Positive Reviews] + Games[Negative Reviews])
+
+Sentiment Ratio = DIVIDE(SUM(Games[Positive Reviews]), SUM(Games[Positive Reviews]) + SUM(Games[Negative Reviews]), 0) * 100
+
+Average Price = AVERAGEX(FILTER(Games, Games[Is Free] = FALSE()), Games[Price USD])
+
+Price Tier = IF(Games[Is Free], "Free", IF(Games[Price USD] < 5, "Under $5", IF(Games[Price USD] < 10, "$5-$10", IF(Games[Price USD] < 20, "$10-$20", IF(Games[Price USD] < 30, "$20-$30", IF(Games[Price USD] < 50, "$30-$50", "$50+"))))))
+
+Playtime Hours = Games[Avg Playtime Forever] / 60
+
+Sentiment Category = IF(Games[Sentiment Ratio] >= 95, "Excellent", IF(Games[Sentiment Ratio] >= 90, "Very Good", IF(Games[Sentiment Ratio] >= 80, "Good", IF(Games[Sentiment Ratio] >= 70, "Fair", "Mixed"))))
+
